@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Lahoo Bansode — Accessibility Specialist | Alt Text Expert</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0a1628;
+  --surface:#0f1e35;
+  --surface2:#14263f;
+  --border:rgba(255,255,255,0.08);
+  --text:#ffffff;
+  --muted:#94a3b8;
+  --accent:#10b981;
+  --accent2:#f59e0b;
+  --blue:#38bdf8;
+  --green:#10b981;
+  --red:#f43f5e;
+  --white:#ffffff;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-weight:400;overflow-x:hidden;line-height:1.6}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:9000;display:flex;align-items:center;justify-content:space-between;padding:.85rem 2rem;background:rgba(10,22,40,.97);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);gap:1rem;flex-wrap:nowrap}
+.logo{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:900;color:var(--white);white-space:nowrap;flex-shrink:0}
+.logo em{font-style:normal;color:var(--accent)}
+.nav-links{display:flex;gap:1.2rem;list-style:none;flex-wrap:nowrap;flex:1;justify-content:center}
+.nav-links a{text-decoration:none;font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);transition:color .2s;cursor:pointer;font-weight:500;white-space:nowrap}
+.nav-links a:hover{color:var(--accent)}
+.nav-cta{background:var(--accent);color:#000;font-size:.62rem;font-weight:700;letter-spacing:.08em;padding:.4rem .9rem;text-transform:uppercase;border:none;cursor:pointer;transition:all .2s;white-space:nowrap;flex-shrink:0}
+.nav-cta:hover{background:#34d399;transform:translateY(-1px)}
+
+/* TICKER */
+.ticker{overflow:hidden;padding:.7rem 0;background:linear-gradient(90deg,#c0392b,#e74c3c);border-bottom:1px solid rgba(0,0,0,.2)}
+.ticker-track{display:flex;animation:tick 32s linear infinite;white-space:nowrap}
+.ti{font-family:'DM Mono',monospace;font-size:.68rem;font-weight:500;letter-spacing:.1em;color:#fff;padding:0 2rem;border-right:1px solid rgba(255,255,255,.2);flex-shrink:0;text-transform:uppercase}
+.ti span{color:rgba(255,255,255,.5)}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* HERO */
+.hero{padding:8rem 3rem 5rem;display:grid;grid-template-columns:1.1fr .9fr;gap:4rem;align-items:center;min-height:100vh;position:relative;border-bottom:1px solid var(--border)}
+.hero-tag{font-family:'DM Mono',monospace;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:1rem;display:flex;align-items:center;gap:.5rem}
+.hero-tag::before{content:'';width:24px;height:1px;background:var(--accent)}
+.hero-name{font-family:'Playfair Display',serif;font-size:clamp(2.8rem,5vw,5rem);font-weight:900;line-height:1;margin-bottom:.5rem}
+.hero-name em{font-style:italic;color:var(--accent)}
+.hero-title{font-size:1rem;color:var(--muted);margin-bottom:1.5rem;font-weight:400}
+.hero-title strong{color:var(--text);font-weight:600}
+.hero-desc{font-size:.93rem;line-height:1.85;color:var(--muted);margin-bottom:2rem;max-width:480px}
+.hero-desc strong{color:var(--text);font-weight:600}
+
+/* OPEN TO ROLES */
+.open-to{background:rgba(16,185,129,.06);border:1px solid rgba(16,185,129,.2);border-left:3px solid var(--accent);padding:1rem 1.2rem;margin-bottom:2rem;border-radius:0 4px 4px 0}
+.open-to-label{font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:.5rem;font-weight:500}
+.open-to-roles{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.5rem}
+.role-tag{font-size:.7rem;font-weight:600;color:var(--accent);background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.25);padding:.22rem .65rem;border-radius:3px}
+
+.hero-btns{display:flex;gap:.8rem;flex-wrap:wrap;margin-bottom:2.5rem}
+.btn{display:inline-flex;align-items:center;gap:.4rem;padding:.72rem 1.5rem;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;transition:all .22s;cursor:pointer;border:none;font-family:'DM Sans',sans-serif}
+.btn-primary{background:var(--accent);color:#000}.btn-primary:hover{background:#34d399;transform:translateY(-2px)}
+.btn-outline{background:transparent;color:var(--text);border:1px solid var(--border)}.btn-outline:hover{border-color:var(--accent);color:var(--accent)}
+.btn-cv{background:var(--surface2);color:var(--text);border:1px solid var(--border)}.btn-cv:hover{border-color:var(--accent2);color:var(--accent2)}
+
+/* HERO STATS */
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--border)}
+.hstat{padding:1.2rem;border-right:1px solid var(--border);text-align:center}.hstat:last-child{border-right:none}
+.hstat-n{font-family:'Playfair Display',serif;font-size:2rem;font-weight:900;color:var(--accent);line-height:1}
+.hstat-l{font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:.25rem}
+
+/* HERO RIGHT — WHY HIRE ME */
+.hero-right{}
+.why-card{background:var(--surface);border:1px solid var(--border);padding:2rem;margin-bottom:1rem}
+.why-title{font-family:'Playfair Display',serif;font-size:1.2rem;font-style:italic;color:var(--white);margin-bottom:1.2rem}
+.why-item{display:flex;align-items:flex-start;gap:.7rem;margin-bottom:.9rem;font-size:.83rem;line-height:1.6}
+.why-item:last-child{margin-bottom:0}
+.why-check{color:var(--accent);font-size:.9rem;margin-top:.05rem;flex-shrink:0}
+.why-item strong{color:var(--text);font-weight:600;display:block;margin-bottom:.1rem}
+.why-item span{color:var(--muted)}
+
+/* SECTION */
+.section{padding:5rem 3rem;border-bottom:1px solid var(--border)}
+.section.alt{background:var(--surface)}
+.sec-tag{font-family:'DM Mono',monospace;font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:.5rem}
+.sec-title{font-family:'Playfair Display',serif;font-size:clamp(1.6rem,3vw,2.4rem);font-weight:900;line-height:1.1;margin-bottom:.6rem}
+.sec-title em{font-style:italic;color:var(--muted)}
+.sec-desc{font-size:.88rem;line-height:1.85;color:var(--muted);max-width:600px;margin-bottom:2.5rem}
+
+/* SIMPLE TERMS BOX */
+.simple-box{background:rgba(56,189,248,.06);border:1px solid rgba(56,189,248,.2);border-left:3px solid var(--blue);padding:.9rem 1.1rem;margin-bottom:2rem;border-radius:0 4px 4px 0}
+.simple-label{font-family:'DM Mono',monospace;font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;color:var(--blue);margin-bottom:.3rem}
+.simple-text{font-size:.82rem;color:var(--text);line-height:1.65}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1.3fr .7fr;gap:4rem;align-items:start}
+.about-p{font-size:.88rem;line-height:1.9;color:var(--muted);margin-bottom:.9rem}
+.about-p strong{color:var(--text);font-weight:600}
+.about-p em{color:var(--accent);font-style:normal;font-weight:600}
+.bullet-list{list-style:none;margin:1rem 0}
+.bullet-list li{font-size:.84rem;color:var(--muted);padding:.35rem 0;border-bottom:1px solid var(--border);display:flex;align-items:flex-start;gap:.6rem}
+.bullet-list li:last-child{border-bottom:none}
+.bullet-list li::before{content:'→';color:var(--accent);font-size:.75rem;margin-top:.05rem;flex-shrink:0}
+.bullet-list li strong{color:var(--text);font-weight:600}
+.sidebar-card{background:var(--surface);border:1px solid var(--border);padding:1.4rem;margin-bottom:1rem}
+.sc-title{font-family:'DM Mono',monospace;font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:.9rem}
+.sc-row{display:flex;justify-content:space-between;align-items:flex-start;padding:.45rem 0;border-bottom:1px solid var(--border);font-size:.78rem;gap:.5rem}
+.sc-row:last-child{border-bottom:none}
+.sc-v{color:var(--muted);font-size:.72rem;text-align:right}
+/* PILLS — all consistent, no random highlights */
+.pills{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1.2rem}
+.pill{font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;padding:.3rem .75rem;border:1px solid rgba(16,185,129,.25);color:rgba(16,185,129,.8);border-radius:3px;background:rgba(16,185,129,.06);transition:all .2s;font-weight:500}
+.pill:hover,.pill.h{border-color:var(--accent);color:var(--accent);background:rgba(16,185,129,.1)}
+
+/* ACHIEVEMENTS */
+.ach-grid{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid var(--border)}
+.abox{padding:1.6rem 1rem;border-right:1px solid var(--border);text-align:center;transition:background .2s}
+.abox:last-child{border-right:none}.abox:hover{background:var(--surface)}
+.anum{font-family:'Playfair Display',serif;font-size:1.9rem;font-weight:900;color:var(--accent);line-height:1;margin-bottom:.3rem}
+.albl{font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);line-height:1.5}
+
+/* SERVICES */
+.services-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
+.srv-card{background:var(--surface);border:1px solid var(--border);padding:1.6rem;transition:all .25s;position:relative;overflow:hidden}
+.srv-card::before{content:'';position:absolute;top:0;left:0;width:3px;height:0;background:var(--accent);transition:height .35s}
+.srv-card:hover::before{height:100%}
+.srv-card:hover{border-color:rgba(16,185,129,.2);transform:translateY(-2px)}
+.srv-icon{font-size:1.5rem;margin-bottom:.8rem}
+.srv-title{font-size:.9rem;font-weight:700;color:var(--text);margin-bottom:.5rem}
+.srv-desc{font-size:.78rem;line-height:1.7;color:var(--muted)}
+.srv-tags{display:flex;flex-wrap:wrap;gap:.3rem;margin-top:.9rem}
+.srv-tag{font-size:.6rem;letter-spacing:.08em;text-transform:uppercase;padding:.2rem .55rem;background:rgba(16,185,129,.08);color:var(--accent);border:1px solid rgba(16,185,129,.2);border-radius:2px}
+
+/* CASE STUDIES */
+.case-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+.case-card{background:var(--surface);border:1px solid var(--border);padding:2rem;position:relative;overflow:hidden}
+.case-card::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.case-num{font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:.6rem}
+.case-title{font-size:.95rem;font-weight:700;color:var(--text);margin-bottom:1.2rem}
+.case-step{margin-bottom:1rem}
+.case-step-label{font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700;margin-bottom:.3rem;font-family:'DM Mono',monospace}
+.case-step.problem .case-step-label{color:#ff6b6b}
+.case-step.action .case-step-label{color:var(--accent2)}
+.case-step.result .case-step-label{color:var(--accent)}
+.case-step p{font-size:.8rem;line-height:1.7;color:var(--muted)}
+.case-step p strong{color:var(--text);font-weight:600}
+.case-result-badge{display:inline-block;font-size:.7rem;font-weight:700;color:var(--accent);background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.25);padding:.3rem .7rem;margin-top:.5rem}
+
+/* CREDIBILITY */
+.cred-wrap{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:start}
+.cred-text p{font-size:.88rem;line-height:1.9;color:var(--muted);margin-bottom:.8rem}
+.cred-text p strong{color:var(--text);font-weight:600}
+.client-box{background:var(--surface);border:1px solid var(--border);padding:1.5rem;margin-bottom:1rem}
+.client-label{font-family:'DM Mono',monospace;font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:1rem}
+.client-logos{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem}
+.client-logo{background:var(--surface2);border:1px solid var(--border);padding:.9rem;text-align:center;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;transition:all .2s}
+.client-logo:hover{border-color:var(--accent);color:var(--accent)}
+.confidential-note{font-size:.72rem;color:var(--muted);font-style:italic;margin-top:.6rem;display:flex;align-items:center;gap:.4rem}
+.confidential-note::before{content:'🔒';font-size:.75rem}
+
+/* AWARDS */
+.awards-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+.award-card{background:var(--surface);border:1px solid var(--border);padding:1.8rem;position:relative;overflow:hidden;transition:all .25s}
+.award-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.award-card:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.aw-year{font-family:'DM Mono',monospace;font-size:.58rem;color:var(--accent);letter-spacing:.15em;margin-bottom:.5rem}
+.aw-title{font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:900;font-style:italic;margin-bottom:.3rem}
+.aw-co{font-size:.65rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:.8rem}
+.aw-desc{font-size:.78rem;line-height:1.75;color:var(--muted)}
+.aw-badge{position:absolute;bottom:1rem;right:1.2rem;font-size:1.8rem;opacity:.12}
+
+/* TOOLS */
+.tools-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.tool-card{background:var(--surface);border:1px solid var(--border);padding:1.4rem;text-align:center;transition:all .25s}
+.tool-card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.tool-icon{font-size:1.8rem;margin-bottom:.6rem}
+.tool-name{font-size:.78rem;font-weight:700;color:var(--text);margin-bottom:.25rem}
+.tool-desc{font-size:.65rem;color:var(--muted);line-height:1.5}
+
+/* PROCESS */
+.process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--border)}
+.ps{padding:2rem 1.5rem;border-right:1px solid var(--border);position:relative;overflow:hidden;transition:background .3s}
+.ps:last-child{border-right:none}
+.ps::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .35s}
+.ps:hover{background:var(--surface)}.ps:hover::after{transform:scaleX(1)}
+.pn{font-family:'Playfair Display',serif;font-size:2.5rem;font-weight:900;color:rgba(255,255,255,.04);line-height:1;margin-bottom:.8rem}
+.pt{font-size:.85rem;font-weight:700;color:var(--text);margin-bottom:.5rem}
+.pd{font-size:.75rem;line-height:1.75;color:var(--muted)}
+
+/* STANDARDS */
+.std-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.std-card{background:var(--surface);border:1px solid var(--border);padding:1.5rem;transition:all .25s}
+.std-card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.std-badge{display:inline-block;font-family:'DM Mono',monospace;font-size:.57rem;font-weight:600;letter-spacing:.1em;padding:.2rem .55rem;margin-bottom:.7rem;text-transform:uppercase;border-radius:2px}
+.bw{background:rgba(56,189,248,.1);color:#74b9ff;border:1px solid rgba(56,189,248,.25)}
+.bv{background:rgba(162,155,254,.1);color:#a29bfe;border:1px solid rgba(162,155,254,.25)}
+.by{background:rgba(253,203,110,.1);color:#fdcb6e;border:1px solid rgba(253,203,110,.25)}
+.bg2{background:rgba(16,185,129,.1);color:var(--accent);border:1px solid rgba(16,185,129,.25)}
+.br{background:rgba(244,63,94,.1);color:#fb7185;border:1px solid rgba(244,63,94,.25)}
+.std-title{font-size:.83rem;font-weight:700;margin-bottom:.45rem;color:var(--text)}
+.std-desc{font-size:.72rem;line-height:1.75;color:var(--muted)}
+.std-rule{margin-top:.6rem;font-size:.65rem;color:var(--green);padding:.2rem .45rem;border-left:2px solid rgba(16,185,129,.4);background:rgba(16,185,129,.05)}
+
+/* GLOSSARY */
+.gloss-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.gc{background:var(--surface);border:1px solid var(--border);padding:1.5rem;transition:all .25s}
+.gc:hover{border-color:var(--accent);transform:translateY(-2px)}
+.gi{font-size:1.2rem;margin-bottom:.5rem}
+.gt{font-size:.85rem;font-weight:700;color:var(--accent);margin-bottom:.4rem}
+.gd{font-size:.72rem;line-height:1.75;color:var(--muted)}
+.gcode{font-family:'DM Mono',monospace;font-size:.6rem;background:rgba(245,158,11,.1);padding:.18rem .45rem;color:var(--accent2);margin-top:.5rem;display:inline-block;border-radius:2px}
+.grule{font-size:.64rem;color:var(--green);margin-top:.4rem;padding:.2rem .45rem;border-left:2px solid rgba(16,185,129,.4);background:rgba(16,185,129,.05)}
+
+/* DECISION TREE */
+.tree{background:var(--surface);border:1px solid var(--border);padding:2rem;margin-top:2rem}
+.tree-title{font-family:'Playfair Display',serif;font-size:.95rem;font-style:italic;color:var(--accent);margin-bottom:1.2rem;font-weight:700}
+.tr{display:flex;align-items:flex-start;gap:.8rem;padding:.75rem 0;border-bottom:1px solid var(--border)}.tr:last-child{border-bottom:none}
+.tq{flex-shrink:0;width:22px;height:22px;background:var(--accent);color:#000;font-size:.6rem;font-weight:800;display:flex;align-items:center;justify-content:center;border-radius:50%}
+.tt{font-size:.77rem;line-height:1.65;color:var(--muted)}.tt strong{color:var(--text);font-weight:600}
+.yes{color:var(--green);font-weight:700}.no{color:var(--red);font-weight:700}
+
+/* TESTIMONIALS */
+.test-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.test-card{background:var(--surface);border:1px solid var(--border);padding:1.8rem;transition:all .25s;position:relative}
+.test-card:hover{border-color:rgba(16,185,129,.2);transform:translateY(-2px)}
+.test-quote{font-size:.82rem;line-height:1.8;color:var(--muted);font-style:italic;margin-bottom:1.2rem;padding-top:.5rem}
+.test-quote::before{content:'"';font-family:'Playfair Display',serif;font-size:2.5rem;color:var(--accent);opacity:.3;position:absolute;top:1rem;left:1.5rem;line-height:1}
+.test-author{font-size:.75rem;font-weight:700;color:var(--text)}
+.test-role{font-size:.68rem;color:var(--muted);margin-top:.15rem}
+.test-placeholder{background:rgba(16,185,129,.04);border:1px dashed rgba(16,185,129,.2);padding:1.8rem;text-align:center;font-size:.78rem;color:var(--muted);line-height:1.7}
+.test-placeholder strong{color:var(--accent);display:block;margin-bottom:.5rem}
+
+/* SAMPLES */
+.cat-hdr{display:flex;align-items:center;gap:1rem;padding:1.8rem 3rem .9rem;border-bottom:1px solid var(--border);flex-wrap:wrap}
+.cat-icon{font-size:1.1rem}
+.cat-t{font-size:1.1rem;font-weight:700;color:var(--text);font-family:'Playfair Display',serif;font-style:italic}
+.cat-cnt{font-family:'DM Mono',monospace;font-size:.58rem;color:var(--accent);background:rgba(16,185,129,.08);padding:.15rem .5rem;border:1px solid rgba(16,185,129,.2)}
+.cat-line{flex:1;height:1px;background:var(--border)}
+.smgrid{display:grid;grid-template-columns:repeat(3,1fr)}
+.smc{border-right:1px solid var(--border);border-bottom:1px solid var(--border);background:var(--bg);overflow:hidden;transition:all .25s}
+.smc:hover{z-index:2;box-shadow:0 0 24px rgba(16,185,129,.06)}.smc:nth-child(3n){border-right:none}
+.ill{width:100%;aspect-ratio:16/10;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.ill svg{width:100%;height:100%}
+.itag{position:absolute;top:.6rem;left:.6rem;font-size:.52rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:.18rem .5rem;z-index:2;border-radius:2px;color:#000;background:var(--accent)}
+.itag.b{background:var(--blue);color:#fff}
+.itag.go{background:var(--accent2);color:#000}
+.itag.t{background:#2dd4bf;color:#000}
+.itag.p{background:#a78bfa;color:#fff}
+.itag.gr{background:rgba(255,255,255,.2);color:var(--text)}
+.smb{padding:1.1rem}
+.smctx{font-size:.55rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:.65rem;font-weight:500}
+.ab{padding:.65rem .8rem;margin-bottom:.4rem;font-size:.76rem;line-height:1.68;border-radius:3px}
+.al{font-size:.52rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:.25rem;font-weight:700}
+.bad{background:rgba(244,63,94,.06);border-left:2px solid var(--red)}.bad .al{color:var(--red)}
+.good{background:rgba(16,185,129,.06);border-left:2px solid var(--accent)}.good .al{color:var(--accent)}
+.snote{font-size:.62rem;color:var(--muted);margin-top:.5rem;padding-top:.5rem;border-top:1px solid var(--border);font-style:italic}
+
+/* CONTACT */
+.contact-wrap{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start}
+.cbig{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3.5rem);font-weight:900;line-height:1;margin-bottom:1.5rem}
+.cbig em{font-style:italic;color:var(--accent)}
+.cdesc{font-size:.87rem;line-height:1.85;color:var(--muted);max-width:380px;margin-bottom:2rem}
+.contact-rows{display:flex;flex-direction:column}
+.crow{padding:1rem 0;border-bottom:1px solid var(--border);display:flex;flex-direction:column;gap:.2rem}.crow:last-child{border-bottom:none}
+.clbl{font-family:'DM Mono',monospace;font-size:.56rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.cval{font-size:.87rem;color:var(--text);text-decoration:none;transition:color .2s}.cval:hover{color:var(--accent)}
+.avail{display:inline-flex;align-items:center;gap:.4rem}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--green);animation:pulse 2s infinite;flex-shrink:0}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(16,185,129,.4)}50%{box-shadow:0 0 0 5px rgba(16,185,129,0)}}
+
+footer{display:flex;justify-content:space-between;align-items:center;padding:1.2rem 3rem;border-top:1px solid var(--border);font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);flex-wrap:wrap;gap:.5rem}
+
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+.reveal.on{opacity:1;transform:none}
+
+@media(max-width:960px){
+  nav{padding:.75rem 1.2rem}.nav-links{gap:.7rem}
+  .nav-links li:nth-child(n+5){display:none}
+  .hero{grid-template-columns:1fr;padding:7rem 1.5rem 4rem;gap:3rem}
+  .hero-stats{grid-template-columns:repeat(3,1fr)}
+  .about-grid{grid-template-columns:1fr}
+  .awards-grid,.case-grid,.cred-wrap{grid-template-columns:1fr}
+  .services-grid{grid-template-columns:1fr}
+  .tools-grid{grid-template-columns:repeat(2,1fr)}
+  .std-grid,.gloss-grid{grid-template-columns:1fr 1fr}
+  .test-grid{grid-template-columns:1fr}
+  .smgrid{grid-template-columns:1fr 1fr}.smc:nth-child(3n){border-right:1px solid var(--border)}.smc:nth-child(2n){border-right:none}
+  .process-grid{grid-template-columns:1fr 1fr}.ps:nth-child(2){border-right:none}.ps:nth-child(3){border-top:1px solid var(--border)}
+  .contact-wrap{grid-template-columns:1fr}
+  .section{padding:3.5rem 1.5rem}
+  .cat-hdr{padding:1.4rem 1.5rem .8rem}
+  footer{padding:1rem 1.5rem;flex-direction:column;text-align:center}
+}
+@media(max-width:560px){
+  .nav-links{display:none}
+  .smgrid{grid-template-columns:1fr}.smc{border-right:none!important}
+  .std-grid,.gloss-grid{grid-template-columns:1fr}
+  .process-grid{grid-template-columns:1fr}.ps{border-right:none;border-bottom:1px solid var(--border)}
+  .ach-grid{grid-template-columns:repeat(3,1fr)}.abox:nth-child(3){border-right:none}.abox:nth-child(4){border-right:1px solid var(--border)}
+  .hero-stats{grid-template-columns:repeat(2,1fr)}
+  .tools-grid{grid-template-columns:1fr 1fr}
+  .cat-line{display:none}
+  .client-logos{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Lahoo<em>.</em>A11y</div>
+  <ul class="nav-links">
+    <li><a onclick="go('about')">About</a></li>
+    <li><a onclick="go('services')">Services</a></li>
+    <li><a onclick="go('cases')">Case Studies</a></li>
+    <li><a onclick="go('awards')">Awards</a></li>
+    <li><a onclick="go('standards')">Standards</a></li>
+    <li><a onclick="go('samples')">Samples</a></li>
+    <li><a onclick="go('contact')">Contact</a></li>
+  </ul>
+  <button class="nav-cta" onclick="go('contact')">Hire Me →</button>
+</nav>
+
+<!-- TICKER -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span class="ti">STEM Diagrams <span>✦</span></span><span class="ti">Mathematical Equations <span>✦</span></span><span class="ti">Anatomy &amp; Medical <span>✦</span></span><span class="ti">UI Manuals <span>✦</span></span><span class="ti">Financial Charts <span>✦</span></span><span class="ti">Brochures &amp; Textbooks <span>✦</span></span><span class="ti">WCAG 2.2 AA/AAA <span>✦</span></span><span class="ti">Section 508 <span>✦</span></span><span class="ti">Document Remediation <span>✦</span></span><span class="ti">Accessibility QA <span>✦</span></span><span class="ti">AI Output Review <span>✦</span></span><span class="ti">NVDA Audits <span>✦</span></span>
+    <span class="ti">STEM Diagrams <span>✦</span></span><span class="ti">Mathematical Equations <span>✦</span></span><span class="ti">Anatomy &amp; Medical <span>✦</span></span><span class="ti">UI Manuals <span>✦</span></span><span class="ti">Financial Charts <span>✦</span></span><span class="ti">Brochures &amp; Textbooks <span>✦</span></span><span class="ti">WCAG 2.2 AA/AAA <span>✦</span></span><span class="ti">Section 508 <span>✦</span></span><span class="ti">Document Remediation <span>✦</span></span><span class="ti">Accessibility QA <span>✦</span></span><span class="ti">AI Output Review <span>✦</span></span><span class="ti">NVDA Audits <span>✦</span></span>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div>
+    <div class="hero-tag">Available for Full-time &amp; Freelance</div>
+    <h1 class="hero-name">Lahoo<br><em>Bansode</em></h1>
+    <p class="hero-title"><strong>Accessibility Specialist &amp; Scientific Writer</strong> — Mumbai, India</p>
+    <p class="hero-desc">3+ years delivering <strong>10,000+ WCAG 2.2 and Section 508-compliant alt texts</strong> for EdTech and publishing clients. Expert in STEM content, UI documentation, financial charts, and AI-generated alt text review.</p>
+
+    <!-- OPEN TO ROLES -->
+    <div class="open-to">
+      <div class="open-to-label">🎯 Open to Roles</div>
+      <div class="open-to-roles">
+        <span class="role-tag">Accessibility Specialist</span>
+        <span class="role-tag">Content Analyst</span>
+        <span class="role-tag">Accessibility QA</span>
+        <span class="role-tag">Alt Text Expert</span>
+        <span class="role-tag">Technical Writer</span>
+      </div>
+    </div>
+
+    <div class="hero-btns">
+      <a class="btn btn-primary" onclick="go('samples')">View My Work →</a>
+      <a class="btn btn-cv" href="#" onclick="alert('Please contact me at lahoobansode10@gmail.com to request my CV.')">⬇ Download CV</a>
+      <a class="btn btn-outline" onclick="go('contact')">Get in Touch</a>
+    </div>
+
+    <div class="hero-stats">
+      <div class="hstat"><div class="hstat-n">10K+</div><div class="hstat-l">Alt Texts Delivered</div></div>
+      <div class="hstat"><div class="hstat-n">30%</div><div class="hstat-l">QA Improvement</div></div>
+      <div class="hstat"><div class="hstat-n">2×</div><div class="hstat-l">Award Winner</div></div>
+    </div>
+  </div>
+
+  <!-- WHY HIRE ME -->
+  <div class="hero-right">
+    <div class="why-card">
+      <div class="why-title">Why hire me?</div>
+      <div class="why-item">
+        <span class="why-check">✦</span>
+        <div><strong>Rare STEM background</strong><span>M.Sc. Zoology (CGPA 9.25, A+) — I understand science deeply, so I describe it accurately.</span></div>
+      </div>
+      <div class="why-item">
+        <span class="why-check">✦</span>
+        <div><strong>10,000+ alt texts delivered</strong><span>Across STEM, medical, UI, financial, and editorial content — at scale, on time.</span></div>
+      </div>
+      <div class="why-item">
+        <span class="why-check">✦</span>
+        <div><strong>WCAG 2.2 + Section 508 expert</strong><span>Always current with global accessibility standards and legal requirements.</span></div>
+      </div>
+      <div class="why-item">
+        <span class="why-check">✦</span>
+        <div><strong>AI review specialist</strong><span>I fix AI-generated alt text — the biggest quality gap in content accessibility today.</span></div>
+      </div>
+      <div class="why-item">
+        <span class="why-check">✦</span>
+        <div><strong>Team leader &amp; trainer</strong><span>Mentored 12+ writers and boosted team accuracy by 20% at BarrierBreak Solutions.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="section reveal">
+  <div class="sec-tag">01 — About</div>
+  <div class="about-grid">
+    <div>
+      <h2 class="sec-title">Accessibility isn't<br>a checkbox. <em>It's a craft.</em></h2>
+
+      <div class="simple-box">
+        <div class="simple-label">💡 In simple terms</div>
+        <div class="simple-text">Alt text is a written description that helps blind and visually impaired users understand images through screen readers. I write these descriptions professionally — accurately, concisely, and in compliance with international standards.</div>
+      </div>
+
+      <p class="about-p">I'm <strong>Lahoo Balasaheb Bansode</strong> — a Scientific and Technical Writer and Accessibility Specialist based in Mumbai. For 3+ years at <em>BarrierBreak Solutions Pvt. Ltd.</em>, I delivered 10,000+ WCAG 2.2 and Section 508-compliant alt texts for global EdTech and publishing clients.</p>
+      <p class="about-p">My <strong>M.Sc. Zoology (CGPA 9.25, A+)</strong> background gives me a unique edge: I understand complex scientific content and write about it accurately. I also review and correct AI-generated alt text — a critical skill as AI tools grow but still fail at accessibility.</p>
+
+      <ul class="bullet-list">
+        <li><strong>STEM &amp; Scientific Images:</strong> Molecular diagrams, anatomy, biology, physics, chemistry</li>
+        <li><strong>Mathematical Equations:</strong> Full spoken-form transcription — E=mc² → "E equals m c squared"</li>
+        <li><strong>UI Documentation:</strong> Product manuals, device specs, navigation screenshots</li>
+        <li><strong>Financial Charts:</strong> Donut charts, bar graphs, revenue tables, investment brochures</li>
+        <li><strong>Document Remediation:</strong> PDFs, Word files, brochures made screen-reader compatible</li>
+      </ul>
+
+      <div class="pills">
+        <div class="pill">WCAG 2.2 AA/AAA</div><div class="pill">Section 508</div><div class="pill">STEM Alt Text</div><div class="pill">Math Equations</div>
+        <div class="pill">Anatomy &amp; Medical</div><div class="pill">UI Documentation</div><div class="pill">Financial Charts</div><div class="pill">Document Remediation</div>
+        <div class="pill">AI Output Review</div><div class="pill">Acrobat Accessibility</div><div class="pill">Axe DevTools</div><div class="pill">ARIA Labels</div>
+        <div class="pill">Team Training</div><div class="pill">Accessibility QA</div>
+      </div>
+    </div>
+    <div>
+      <div class="sidebar-card">
+        <div class="sc-title">🎓 Education</div>
+        <div class="sc-row">M.Sc. Zoology – Oceanography<div class="sc-v">CGPA 9.25 A+ · 2021</div></div>
+        <div class="sc-row">B.Sc. Zoology<div class="sc-v">CGPA 7.17 B+ · 2019</div></div>
+        <div class="sc-row">University of Mumbai<div class="sc-v">Both degrees</div></div>
+      </div>
+      <div class="sidebar-card">
+        <div class="sc-title">💼 Experience</div>
+        <div class="sc-row">BarrierBreak Solutions Pvt. Ltd.<div class="sc-v">2022–2025</div></div>
+        <div class="sc-row">Senior Content Writer – Accessibility<div class="sc-v">Mumbai</div></div>
+        <div class="sc-row">Freelance Accessibility Specialist<div class="sc-v">Jan 2026–Present</div></div>
+      </div>
+      <div class="sidebar-card">
+        <div class="sc-title">📍 Details</div>
+        <div class="sc-row">Location<div class="sc-v">Mumbai, India</div></div>
+        <div class="sc-row">Working Mode<div class="sc-v">Remote Worldwide</div></div>
+        <div class="sc-row">Languages<div class="sc-v">English, Hindi, Marathi</div></div>
+        <div class="sc-row">Available For<div class="sc-v" style="color:var(--accent);font-weight:700">Full-time &amp; Freelance</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section class="section alt reveal" style="padding-top:3rem;padding-bottom:3rem">
+  <div class="sec-tag" style="margin-bottom:1.5rem">Key Impact</div>
+  <div class="ach-grid">
+    <div class="abox"><div class="anum">10,000+</div><div class="albl">Alt Texts Delivered Across All Formats</div></div>
+    <div class="abox"><div class="anum">30%</div><div class="albl">QA Accuracy Improvement</div></div>
+    <div class="abox"><div class="anum">25%</div><div class="albl">Rework Reduction via AI Review</div></div>
+    <div class="abox"><div class="anum">15%</div><div class="albl">Faster Delivery via Frameworks</div></div>
+    <div class="abox"><div class="anum">12+</div><div class="albl">Writers Trained &amp; Mentored</div></div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="section reveal">
+  <div class="sec-tag">02 — What I Offer</div>
+  <h2 class="sec-title">Services <em>I Provide</em></h2>
+  <p class="sec-desc">Whether you need one-off alt text writing or ongoing accessibility support — here's how I can help your team.</p>
+  <div class="services-grid">
+    <div class="srv-card">
+      <div class="srv-icon">✍️</div>
+      <div class="srv-title">Alt Text Writing (WCAG Compliant)</div>
+      <div class="srv-desc">Professional alt text for all image types — STEM diagrams, UI screenshots, financial charts, logos, decorative elements, and more. Written to WCAG 2.2 AA/AAA and Section 508 standards.</div>
+      <div class="srv-tags"><span class="srv-tag">WCAG 2.2</span><span class="srv-tag">Section 508</span><span class="srv-tag">All image types</span></div>
+    </div>
+    <div class="srv-card">
+      <div class="srv-icon">🔍</div>
+      <div class="srv-title">Accessibility QA &amp; Audit</div>
+      <div class="srv-desc">Review existing alt text for accuracy, compliance, and consistency. Identify accessibility issues in PDFs, Word documents, websites, and digital media. Deliver a structured audit report with fixes.</div>
+      <div class="srv-tags"><span class="srv-tag">Audit</span><span class="srv-tag">PDF</span><span class="srv-tag">Web</span><span class="srv-tag">Report</span></div>
+    </div>
+    <div class="srv-card">
+      <div class="srv-icon">🤖</div>
+      <div class="srv-title">AI-Generated Alt Text Review</div>
+      <div class="srv-desc">AI tools generate poor alt text that fails WCAG. I review, correct, and rewrite AI output to bring it up to professional standard — reducing rework and improving quality at scale.</div>
+      <div class="srv-tags"><span class="srv-tag">AI Review</span><span class="srv-tag">Quality Control</span><span class="srv-tag">Scale</span></div>
+    </div>
+    <div class="srv-card">
+      <div class="srv-icon">📄</div>
+      <div class="srv-title">Document Remediation</div>
+      <div class="srv-desc">Make PDFs, Word files, presentations, and brochures fully accessible. Add alt text, fix reading order, label form fields, and ensure screen reader compatibility for all document types.</div>
+      <div class="srv-tags"><span class="srv-tag">PDF</span><span class="srv-tag">Word</span><span class="srv-tag">PowerPoint</span><span class="srv-tag">Brochures</span></div>
+    </div>
+    <div class="srv-card">
+      <div class="srv-icon">🎓</div>
+      <div class="srv-title">Team Training &amp; Workshops</div>
+      <div class="srv-desc">Hands-on training for content teams on writing WCAG-compliant alt text. Custom workshops for EdTech, publishing, and corporate clients. Includes style guides and templates.</div>
+      <div class="srv-tags"><span class="srv-tag">Training</span><span class="srv-tag">Style Guide</span><span class="srv-tag">Workshop</span></div>
+    </div>
+    <div class="srv-card">
+      <div class="srv-icon">🧬</div>
+      <div class="srv-title">STEM &amp; Scientific Alt Text</div>
+      <div class="srv-desc">Specialist alt text for the most complex image types — molecular diagrams, anatomical illustrations, mathematical equations, data visualisations, and bioinformatics outputs. Expert accuracy guaranteed.</div>
+      <div class="srv-tags"><span class="srv-tag">STEM</span><span class="srv-tag">Medical</span><span class="srv-tag">Equations</span><span class="srv-tag">Science</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CASE STUDIES -->
+<section id="cases" class="section alt reveal">
+  <div class="sec-tag">03 — Proof of Work</div>
+  <h2 class="sec-title">Case <em>Studies</em></h2>
+  <p class="sec-desc">Real problems. Real actions. Real results. Here's how my work made a measurable difference.</p>
+  <div class="case-grid">
+    <div class="case-card">
+      <div class="case-num">Case Study 01 — STEM Content Accessibility</div>
+      <div class="case-title">Improving Alt Text Quality for a Science EdTech Publisher</div>
+      <div class="case-step problem">
+        <div class="case-step-label">🔴 Problem</div>
+        <p>A leading EdTech publisher had 500+ STEM images with poor or missing alt text, blocking screen reader users from accessing scientific content. AI-generated descriptions were inaccurate and non-compliant with WCAG 2.2.</p>
+      </div>
+      <div class="case-step action">
+        <div class="case-step-label">🟡 Action</div>
+        <p>Reviewed and rewrote all 500+ alt texts using STEM expertise — accurately describing molecular diagrams, anatomy illustrations, mathematical equations, and data charts in full spoken form.</p>
+      </div>
+      <div class="case-step result">
+        <div class="case-step-label">🟢 Result</div>
+        <p>Content became fully WCAG 2.2 AA and Section 508 compliant. <strong>QA accuracy improved by 30%</strong> and content rework was <strong>reduced by 25%</strong> through structured frameworks.</p>
+        <div class="case-result-badge">✦ 30% QA Improvement · 25% Less Rework</div>
+      </div>
+    </div>
+    <div class="case-card">
+      <div class="case-num">Case Study 02 — Team Capacity Building</div>
+      <div class="case-title">Training a Content Team to Write WCAG-Compliant Alt Text</div>
+      <div class="case-step problem">
+        <div class="case-step-label">🔴 Problem</div>
+        <p>A publishing company's content team lacked accessibility knowledge. Writers were inconsistently describing images, creating compliance risks and increasing editorial rework across 1,000+ documents.</p>
+      </div>
+      <div class="case-step action">
+        <div class="case-step-label">🟡 Action</div>
+        <p>Designed and delivered a structured alt text training programme for 12+ writers. Created a style guide, decision tree, and image-type reference document tailored to the publisher's content types.</p>
+      </div>
+      <div class="case-step result">
+        <div class="case-step-label">🟢 Result</div>
+        <p>Team accuracy increased by <strong>20%</strong>. Delivery timelines improved by <strong>15%</strong> through standardised frameworks. The style guide became the company's accessibility reference standard.</p>
+        <div class="case-result-badge">✦ 20% Accuracy Boost · 15% Faster Delivery</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORK CREDIBILITY -->
+<section class="section reveal">
+  <div class="sec-tag">04 — Credibility</div>
+  <h2 class="sec-title">Real Work, <em>Real Clients</em></h2>
+  <div class="cred-wrap">
+    <div class="cred-text">
+      <p>During my 3 years at <strong>BarrierBreak Solutions Pvt. Ltd.</strong> — one of India's leading digital accessibility firms — I worked across <strong>EdTech platforms, academic publishers, technology companies, and healthcare organisations</strong> worldwide.</p>
+      <p>I delivered WCAG 2.2 and Section 508-compliant alt text for <strong>textbooks, product manuals, corporate brochures, financial reports, and digital learning materials</strong> used by millions of users globally.</p>
+      <p>Client names are kept confidential per non-disclosure agreements. References are available on request.</p>
+      <ul class="bullet-list" style="margin-top:1rem">
+        <li><strong>EdTech Platforms:</strong> Alt text for interactive science and maths learning content</li>
+        <li><strong>Academic Publishers:</strong> STEM textbooks — biology, chemistry, physics, mathematics</li>
+        <li><strong>Technology Companies:</strong> UI manuals, product spec sheets, device documentation</li>
+        <li><strong>Financial Institutions:</strong> Annual reports, investment brochures, data visualisations</li>
+        <li><strong>Healthcare Organisations:</strong> Medical diagrams, patient information, anatomy atlases</li>
+      </ul>
+    </div>
+    <div>
+      <div class="client-box">
+        <div class="client-label">Industries Served</div>
+        <div class="client-logos">
+          <div class="client-logo">📚 EdTech</div>
+          <div class="client-logo">🏥 Healthcare</div>
+          <div class="client-logo">💻 Technology</div>
+          <div class="client-logo">📊 Finance</div>
+          <div class="client-logo">🎓 Publishing</div>
+          <div class="client-logo">🏢 Corporate</div>
+        </div>
+        <div class="confidential-note">Client names confidential — references available on request</div>
+      </div>
+      <div class="sidebar-card">
+        <div class="sc-title">📌 Based at</div>
+        <div class="sc-row">BarrierBreak Solutions Pvt. Ltd.<div class="sc-v">Mumbai, India</div></div>
+        <div class="sc-row">India's leading accessibility firm<div class="sc-v">2022–2025</div></div>
+        <div class="sc-row">Global EdTech &amp; Publishing clients<div class="sc-v">Worldwide</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AWARDS -->
+<section id="awards" class="section alt reveal">
+  <div class="sec-tag">05 — Recognition</div>
+  <h2 class="sec-title">Award-winning <em>work.</em></h2>
+  <p class="sec-desc">Recognised twice by BarrierBreak Solutions for exceeding expectations and driving quality across the accessibility team.</p>
+  <div class="awards-grid">
+    <div class="award-card">
+      <div class="aw-year">Q4 OCT – DEC 2024 · BARRIERBREAK SOLUTIONS</div>
+      <div class="aw-title">Above &amp; Beyond</div>
+      <div class="aw-co">BarrierBreak Solutions Pvt. Ltd.</div>
+      <p class="aw-desc">Awarded for consistently taking initiative and exceeding expectations across accessibility projects — recognising outstanding contributions to STEM content accessibility and QA excellence during Q4 2024.</p>
+      <div class="aw-badge">🏆</div>
+    </div>
+    <div class="award-card">
+      <div class="aw-year">DECEMBER 2023 · BARRIERBREAK SOLUTIONS</div>
+      <div class="aw-title">Silent Soldier</div>
+      <div class="aw-co">BarrierBreak Solutions Pvt. Ltd. — Associate Content Writer</div>
+      <p class="aw-desc">Presented for working with dedication, reliability, and quiet professionalism — consistently delivering high-quality output. Received for sustained excellence and reliability in December 2023.</p>
+      <div class="aw-badge">🎖️</div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section reveal">
+  <div class="sec-tag">06 — Testimonials</div>
+  <h2 class="sec-title">What people <em>say.</em></h2>
+  <div class="test-grid">
+    <div class="test-placeholder">
+      <strong>Add LinkedIn Recommendation Here</strong>
+      Copy a recommendation from your LinkedIn profile and I'll format it here professionally. Even 1 testimonial builds massive trust with recruiters.
+    </div>
+    <div class="test-placeholder">
+      <strong>Add Manager / Colleague Feedback</strong>
+      A short quote from a manager or team lead at BarrierBreak — even informal feedback like "Lahoo's alt text was always accurate and on time" works well.
+    </div>
+    <div class="test-placeholder">
+      <strong>Add Client Feedback</strong>
+      If any client sent a thank-you email or positive response, a quote from that (anonymised if needed) adds strong credibility here.
+    </div>
+  </div>
+</section>
+
+<!-- TOOLS -->
+<section class="section alt reveal">
+  <div class="sec-tag">07 — Tools &amp; Tech Stack</div>
+  <h2 class="sec-title">Tools <em>I Use</em></h2>
+  <p class="sec-desc">Professional accessibility tools I work with daily — making my work faster, more accurate, and audit-ready.</p>
+  <div class="tools-grid">
+    <div class="tool-card"><div class="tool-icon">📄</div><div class="tool-name">Acrobat Accessibility</div><div class="tool-desc">PDF remediation, reading order, alt text tagging, form labels</div></div>
+    <div class="tool-card"><div class="tool-icon">🔍</div><div class="tool-name">Axe DevTools</div><div class="tool-desc">Web accessibility testing and issue identification</div></div>
+    <div class="tool-card"><div class="tool-icon">✅</div><div class="tool-name">MS Accessibility Checker</div><div class="tool-desc">Word, Excel, PowerPoint accessibility validation</div></div>
+    <div class="tool-card"><div class="tool-icon">🖥️</div><div class="tool-name">NVDA Screen Reader</div><div class="tool-desc">Real-world screen reader testing and audit validation</div></div>
+    <div class="tool-card"><div class="tool-icon">🌐</div><div class="tool-name">WAVE Tool</div><div class="tool-desc">Web Accessibility Evaluation Tool for visual audit</div></div>
+    <div class="tool-card"><div class="tool-icon">📋</div><div class="tool-name">PAC 2024</div><div class="tool-desc">PDF Accessibility Checker — Section 508 validation</div></div>
+    <div class="tool-card"><div class="tool-icon">💻</div><div class="tool-name">HTML &amp; ARIA</div><div class="tool-desc">Semantic markup, ARIA labels, role attributes</div></div>
+    <div class="tool-card"><div class="tool-icon">☁️</div><div class="tool-name">MS Office &amp; Google</div><div class="tool-desc">Word, Excel, PowerPoint, Docs, Sheets — all platforms</div></div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="section reveal">
+  <div class="sec-tag">08 — How I Work</div>
+  <h2 class="sec-title">My four-step <em>process.</em></h2>
+  <div class="process-grid">
+    <div class="ps"><div class="pn">01</div><div class="pt">Understand Context</div><p class="pd">I analyse where the image appears, who the audience is, and what it communicates. The same diagram needs different alt text in a textbook versus a UI manual.</p></div>
+    <div class="ps"><div class="pn">02</div><div class="pt">Analyse the Image</div><p class="pd">I study all labels, data values, axes, directional arrows, and colour coding. For STEM images, I apply scientific knowledge to describe not just what is shown but what it means.</p></div>
+    <div class="ps"><div class="pn">03</div><div class="pt">Write with Precision</div><p class="pd">Every word earns its place. No "image of." Decorative images get null alt (alt=""). Mathematical expressions are written in full spoken form. All text is grammar-checked.</p></div>
+    <div class="ps"><div class="pn">04</div><div class="pt">Review &amp; Deliver</div><p class="pd">I verify WCAG 2.2 and Section 508 compliance and deliver formatted to your CMS, PDF, Word document, or style guide — clean and publish-ready.</p></div>
+  </div>
+</section>
+
+<!-- STANDARDS -->
+<section id="standards" class="section alt reveal">
+  <div class="sec-tag">09 — Standards I Follow</div>
+  <h2 class="sec-title">Accessibility <em>standards</em><br>&amp; compliance.</h2>
+  <div class="simple-box" style="margin-bottom:2rem">
+    <div class="simple-label">💡 In simple terms</div>
+    <div class="simple-text">WCAG and Section 508 are the international rulebooks for digital accessibility. They tell us exactly how alt text must be written. I follow these rules on every project — so your content is always legally compliant and inclusive.</div>
+  </div>
+  <div class="std-grid">
+    <div class="std-card"><div class="std-badge bw">WCAG 2.2</div><div class="std-title">Web Content Accessibility Guidelines 2.2</div><p class="std-desc">The current global benchmark for digital accessibility (W3C, October 2023). Guideline 1.1.1 governs alt text — all non-text content must have a text alternative that serves the equivalent purpose.</p><div class="std-rule">✦ 1.1.1: All informative images require meaningful alt text.</div></div>
+    <div class="std-card"><div class="std-badge bw">Level AA</div><div class="std-title">WCAG Level AA — The Legal Minimum</div><p class="std-desc">Level AA is the legal requirement in the US, UK, EU, and Australia. All my work meets Level AA as a minimum. Complex STEM content targets Level AAA for maximum accessibility.</p><div class="std-rule">✦ Level AA is the compliance target for most organisations worldwide.</div></div>
+    <div class="std-card"><div class="std-badge bv">Section 508</div><div class="std-title">Section 508 — US Federal Accessibility Law</div><p class="std-desc">Mandates meaningful alt text for all informative images, null alt (alt="") for decorative elements, and human review of all AI-generated alt text before publication.</p><div class="std-rule">✦ AI-generated alt text must always be reviewed by a human expert.</div></div>
+    <div class="std-card"><div class="std-badge by">ADA</div><div class="std-title">Americans with Disabilities Act (ADA)</div><p class="std-desc">Updated April 2024 to require US government websites to meet WCAG 2.1 AA. Courts consistently apply ADA to private sector websites. Missing alt text is one of the most commonly cited violations.</p><div class="std-rule">✦ ADA compliance deadlines: large entities 2026, small entities 2027.</div></div>
+    <div class="std-card"><div class="std-badge bg2">POUR</div><div class="std-title">The Four POUR Principles</div><p class="std-desc"><strong>Perceivable</strong> — content must be sensable. <strong>Operable</strong> — interface must be navigable. <strong>Understandable</strong> — content must be readable. <strong>Robust</strong> — must work with assistive tech. Alt text satisfies Perceivable.</p><div class="std-rule">✦ Alt text is the primary tool for the Perceivable principle.</div></div>
+    <div class="std-card"><div class="std-badge br">EAA 2025</div><div class="std-title">European Accessibility Act (EAA)</div><p class="std-desc">In full force June 2025, applying WCAG 2.1 AA requirements across all digital products in the EU. AODA applies equivalent requirements in Canada. I deliver EAA-ready content for global clients.</p><div class="std-rule">✦ EAA affects all EU digital products and services since June 2025.</div></div>
+  </div>
+</section>
+
+<!-- GLOSSARY -->
+<section id="glossary" class="section reveal">
+  <div class="sec-tag">10 — Key Definitions</div>
+  <h2 class="sec-title">Alt text glossary &amp;<br><em>image type rules.</em></h2>
+  <div class="simple-box" style="margin-bottom:2rem">
+    <div class="simple-label">💡 Why this matters to recruiters</div>
+    <div class="simple-text">Understanding these image types shows I don't just write alt text — I understand <em>which type of alt text</em> each image needs. This expertise is what separates a professional accessibility writer from a generalist.</div>
+  </div>
+  <div class="gloss-grid">
+    <div class="gc"><div class="gi">🖼️</div><div class="gt">Informative Image</div><p class="gd">Conveys essential information. Always requires meaningful alt text that communicates the same information a sighted reader would gain.</p><div class="gcode">alt="[meaningful description]"</div><div class="grule">✦ Never leave the alt attribute blank.</div></div>
+    <div class="gc"><div class="gi">🎨</div><div class="gt">Decorative Image</div><p class="gd">Purely visual styling — dividers, backgrounds, aesthetic illustrations. Requires null alt attribute (alt=""), not an omitted attribute. Omitting causes screen readers to read the file name.</p><div class="gcode">alt=""</div><div class="grule">✦ Logos are never decorative.</div></div>
+    <div class="gc"><div class="gi">🔗</div><div class="gt">Functional / Linked Image</div><p class="gd">Acts as a link or button. Alt text must describe the destination or action — not the visual. A search icon reads "Search," not "Magnifying glass."</p><div class="gcode">alt="Go to homepage"</div><div class="grule">✦ Describe function, not appearance.</div></div>
+    <div class="gc"><div class="gi">📊</div><div class="gt">Complex Image</div><p class="gd">Charts, graphs, STEM diagrams, infographics. Require a brief alt plus a full long description (aria-describedby) conveying all data, labels, trends, and relationships.</p><div class="gcode">alt="[brief]" + aria-describedby</div><div class="grule">✦ Include all axes, units, and trends.</div></div>
+    <div class="gc"><div class="gi">🧬</div><div class="gt">STEM Image</div><p class="gd">Scientific, technical, engineering, or mathematical images. Require expert-level descriptions — all labels, values, colour coding, and scientific significance must be captured accurately.</p><div class="gcode">alt="[brief]" + full description</div><div class="grule">✦ Never simplify. Every label must be described.</div></div>
+    <div class="gc"><div class="gi">🔢</div><div class="gt">Mathematical Expression</div><p class="gd">Equations as images must be written in full spoken form. E = mc² → "E equals m c squared." Fractions, superscripts, and all symbols are named explicitly.</p><div class="gcode">alt="E equals m c squared"</div><div class="grule">✦ Speak every symbol. Never use LaTeX syntax.</div></div>
+    <div class="gc"><div class="gi">🏢</div><div class="gt">Logo</div><p class="gd">Logos are never decorative — they identify the organisation. Always include the brand name and any visible text. Never null alt a logo.</p><div class="gcode">alt="[Brand] logo"</div><div class="grule">✦ Include all visible text in the logo.</div></div>
+    <div class="gc"><div class="gi">🖱️</div><div class="gt">Icon</div><p class="gd">If beside visible text saying the same thing — null alt. If standalone (e.g. trash icon) — describe its function, not its appearance.</p><div class="gcode">alt="" OR alt="Delete item"</div><div class="grule">✦ Standalone icon = describe function.</div></div>
+    <div class="gc"><div class="gi">🤖</div><div class="gt">AI-Generated Alt Text</div><p class="gd">Section 508.gov warns that AI alt text "usually does not communicate the actual purpose of the image." Always requires human review before publication. I specialise in this.</p><div class="gcode">Always human-reviewed</div><div class="grule">✦ AI alt text is a starting point only.</div></div>
+  </div>
+  <div class="tree">
+    <div class="tree-title">Quick Decision Tree — Which alt text approach should I use?</div>
+    <div class="tr"><div class="tq">1</div><div class="tt">Does the image convey information a sighted reader would gain? <span class="yes">YES →</span> Write meaningful alt text. <span class="no">NO →</span> Go to Q2.</div></div>
+    <div class="tr"><div class="tq">2</div><div class="tt">Is the image purely decorative? <span class="yes">YES →</span> Use <strong>alt=""</strong> (null). <span class="no">NO →</span> Go to Q3.</div></div>
+    <div class="tr"><div class="tq">3</div><div class="tt">Is the image a link or button? <span class="yes">YES →</span> Describe the <strong>destination or action</strong>. <span class="no">NO →</span> Go to Q4.</div></div>
+    <div class="tr"><div class="tq">4</div><div class="tt">Does the image contain text (logo, banner, screenshot)? <span class="yes">YES →</span> <strong>Reproduce the text verbatim</strong>. <span class="no">NO →</span> Go to Q5.</div></div>
+    <div class="tr"><div class="tq">5</div><div class="tt">Is the image a mathematical expression? <span class="yes">YES →</span> Write in <strong>full spoken form</strong> (e.g., "E equals m c squared"). <span class="no">NO →</span> Go to Q6.</div></div>
+    <div class="tr"><div class="tq">6</div><div class="tt">Is the image complex — a chart, STEM diagram, or infographic? <span class="yes">YES →</span> Write a <strong>brief alt + full long description</strong>. <span class="no">NO →</span> Write a concise, context-appropriate alt text.</div></div>
+  </div>
+</section>
+
+<!-- SAMPLES -->
+<section id="samples" class="reveal" style="padding:0;border-bottom:1px solid var(--border)">
+  <div style="padding:5rem 3rem 1.5rem">
+    <div class="sec-tag">11 — Work Samples</div>
+    <h2 class="sec-title">My Alt Text <em>in Action</em></h2>
+    <p class="sec-desc">Real images from professional projects — each showing the alt text I wrote and the accessibility rationale. All WCAG 2.2 AA and Section 508 compliant.</p>
+  </div>
+
+  <!-- BIOLOGY -->
+  <div class="cat-hdr reveal"><div class="cat-icon">🧬</div><div class="cat-t">Biology &amp; Anatomy</div><div class="cat-cnt">03 samples</div><div class="cat-line"></div></div>
+  <div class="smgrid reveal">
+    <div class="smc"><div class="ill" style="background:#020d0a"><svg viewBox="0 0 400 250"><rect width="400" height="250" fill="#020d0a"/><rect x="0" y="210" width="400" height="40" fill="#061a10"/><ellipse cx="200" cy="208" rx="55" ry="8" fill="#0a2018"/><rect x="168" y="160" width="64" height="50" rx="4" fill="#0a2018"/><rect x="193" y="70" width="14" height="100" rx="3" fill="#163520"/><rect x="170" y="68" width="60" height="12" rx="4" fill="#163520"/><rect x="193" y="35" width="14" height="38" rx="3" fill="#0a2018"/><ellipse cx="200" cy="35" rx="10" ry="7" fill="#05160a"/><rect x="148" y="138" width="104" height="14" rx="3" fill="#163525"/><text x="200" y="22" text-anchor="middle" font-family="sans-serif" font-size="8.5" fill="#10b981" font-weight="700">EYEPIECE</text><text x="244" y="137" font-family="sans-serif" font-size="7.5" fill="#10b981">STAGE</text><text x="244" y="125" font-family="sans-serif" font-size="7.5" fill="#10b981">OBJ. LENSES</text></svg><div class="itag">Biology</div></div><div class="smb"><div class="smctx">Context: Biology lab — microscopy equipment</div><div class="ab good"><div class="al">✓ My Alt Text</div>Compound microscope with an eyepiece, objective lenses, and a stage placed on a laboratory bench.</div><div class="snote">Key components named in the order a user interacts with them. Setting provides context without unnecessary detail.</div></div></div>
+    <div class="smc"><div class="ill" style="background:#020a0d"><svg viewBox="0 0 400 250"><rect width="400" height="250" fill="#020a0d"/><path d="M150 20 C130 50 170 80 150 110 C130 140 170 170 150 200 C130 230 170 245 150 250" stroke="#10b981" stroke-width="3.5" fill="none"/><path d="M250 20 C270 50 230 80 250 110 C270 140 230 170 250 200 C270 230 230 245 250 250" stroke="#f59e0b" stroke-width="3.5" fill="none"/><line x1="158" y1="35" x2="242" y2="35" stroke="rgba(255,255,255,.35)" stroke-width="2.5" stroke-linecap="round"/><line x1="162" y1="58" x2="238" y2="58" stroke="rgba(255,255,255,.35)" stroke-width="2.5" stroke-linecap="round"/><line x1="168" y1="80" x2="232" y2="80" stroke="rgba(255,255,255,.35)" stroke-width="2.5" stroke-linecap="round"/><line x1="162" y1="103" x2="238" y2="103" stroke="rgba(255,255,255,.35)" stroke-width="2.5" stroke-linecap="round"/><line x1="158" y1="125" x2="242" y2="125" stroke="rgba(255,255,255,.35)" stroke-width="2.5" stroke-linecap="round"/><line x1="162" y1="147" x2="238" y2="147" stroke="rgba(255,255,255,.35)" stroke-width="2.5" stroke-linecap="round"/><line x1="168" y1="170" x2="232" y2="170" stroke="rgba(255,255,255,.35)" stroke-width="2.5" stroke-linecap="round"/><text x="118" y="130" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#10b981" font-weight="700">Strand 1</text><text x="282" y="130" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#f59e0b" font-weight="700">Strand 2</text><text x="200" y="242" text-anchor="middle" font-family="sans-serif" font-size="7.5" fill="rgba(255,255,255,.35)">Base-pair rungs</text><text x="200" y="14" text-anchor="middle" font-family="sans-serif" font-size="9" fill="rgba(255,255,255,.55)" font-weight="700">DNA Double Helix</text></svg><div class="itag">Biology</div></div><div class="smb"><div class="smctx">Context: Molecular biology textbook</div><div class="ab good"><div class="al">✓ My Alt Text</div>3D structural model of a DNA double helix with two spiral strands connected by rungs.</div><div class="snote">Two strands and connecting base-pair rungs — the defining structural feature — are concisely and accurately captured.</div></div></div>
+    <div class="smc"><div class="ill" style="background:#0a080f"><svg viewBox="0 0 400 250"><rect width="400" height="250" fill="#0a080f"/><ellipse cx="200" cy="42" rx="22" ry="25" fill="rgba(253,186,116,.1)" stroke="#fb923c" stroke-width="1.5"/><rect x="183" y="63" width="34" height="65" rx="6" fill="rgba(253,186,116,.08)" stroke="#fb923c" stroke-width="1.5"/><rect x="148" y="65" width="37" height="12" rx="6" fill="rgba(253,186,116,.08)" stroke="#fb923c" stroke-width="1.5"/><rect x="215" y="65" width="37" height="12" rx="6" fill="rgba(253,186,116,.08)" stroke="#fb923c" stroke-width="1.5"/><rect x="183" y="126" width="15" height="55" rx="5" fill="rgba(253,186,116,.08)" stroke="#fb923c" stroke-width="1.5"/><rect x="202" y="126" width="15" height="55" rx="5" fill="rgba(253,186,116,.08)" stroke="#fb923c" stroke-width="1.5"/><line x1="200" y1="18" x2="200" y2="185" stroke="rgba(255,255,255,.25)" stroke-width="1.5" stroke-dasharray="4,3"/><text x="200" y="14" text-anchor="middle" font-family="sans-serif" font-size="6.5" fill="rgba(255,255,255,.45)" font-weight="700">midline</text><text x="93" y="58" font-family="sans-serif" font-size="7" fill="#4ade80" font-weight="700">◄ Left</text><text x="218" y="58" font-family="sans-serif" font-size="7" fill="#4ade80" font-weight="700">Right ►</text><text x="68" y="100" font-family="sans-serif" font-size="6.5" fill="#f87171" font-weight="700">Lateral ◄</text><text x="222" y="100" font-family="sans-serif" font-size="6.5" fill="#f87171" font-weight="700">► Medial</text><text x="50" y="150" font-family="sans-serif" font-size="6.5" fill="#a78bfa" font-weight="700">▲ Proximal</text><text x="50" y="168" font-family="sans-serif" font-size="6.5" fill="#a78bfa" font-weight="700">▼ Distal</text></svg><div class="itag">Anatomy</div></div><div class="smb"><div class="smctx">Context: Anatomy textbook — directional terms</div><div class="ab good"><div class="al">✓ My Alt Text</div>Illustration of a woman with a vertical line marked in the middle of the body labelled "midline," with green arrows showing left and right from her neck, red arrows showing medial and lateral at the abdomen, and purple arrows showing proximal upward and distal downward beside her legs.</div><div class="snote">All directional terms, arrow colours, and anatomical meanings precisely described — students can study from this text alone.</div></div></div>
+  </div>
+
+  <!-- CHEMISTRY -->
+  <div class="cat-hdr reveal"><div class="cat-icon">⚗️</div><div class="cat-t">Chemistry</div><div class="cat-cnt">02 samples</div><div class="cat-line"></div></div>
+  <div class="smgrid reveal">
+    <div class="smc"><div class="ill" style="background:#020810"><svg viewBox="0 0 400 250"><rect width="400" height="250" fill="#020810"/><path d="M130 40 L110 210 L290 210 L270 40 Z" fill="rgba(16,185,129,.04)" stroke="#10b981" stroke-width="1.5" opacity=".6"/><rect x="130" y="35" width="140" height="12" rx="3" fill="rgba(16,185,129,.12)"/><path d="M160 90 A10 10 0 0 1 180 90" fill="#93c5fd" stroke="#3b82f6" stroke-width="1"/><path d="M185 120 A10 10 0 0 1 205 120" fill="#93c5fd" stroke="#3b82f6" stroke-width="1"/><path d="M155 140 A12 12 0 0 1 179 140" fill="#1e40af"/><path d="M155 140 A12 12 0 0 0 179 140" fill="#fde047"/><path d="M165 170 A12 12 0 0 1 189 170" fill="#bfdbfe"/><path d="M165 170 A12 12 0 0 0 189 170" fill="#fde047"/><text x="128" y="70" font-family="sans-serif" font-size="7.5" fill="#93c5fd" font-weight="600">HCO₃⁻ H₂CO₃ H⁺</text><text x="300" y="78" font-family="sans-serif" font-size="7" fill="rgba(255,255,255,.45)" font-weight="700">KEY:</text><path d="M302 90 A7 7 0 0 1 316 90" fill="#93c5fd"/><text x="320" y="95" font-family="sans-serif" font-size="6.5" fill="rgba(255,255,255,.4)">= Free H⁺</text><path d="M302 106 A7 7 0 0 1 316 106" fill="#1e40af"/><path d="M302 106 A7 7 0 0 0 316 106" fill="#fde047"/><text x="320" y="111" font-family="sans-serif" font-size="6.5" fill="rgba(255,255,255,.4)">= Free anion</text><text x="200" y="232" text-anchor="middle" font-family="sans-serif" font-size="7.5" fill="rgba(255,255,255,.3)">Buffer Solution — HCO₃⁻, H₂CO₃, H⁺</text></svg><div class="itag b">Chemistry</div></div><div class="smb"><div class="smctx">Context: General chemistry — buffer solutions</div><div class="ab good"><div class="al">✓ My Alt Text</div>A beaker contains HCO₃⁻, H₂CO₃, and H⁺. A key shows that light blue half-circles are free H⁺, half dark blue and half yellow circles are free anions, and half light blue and half yellow circles are undissociated acids.</div><div class="snote">Chemical notation reproduced accurately. Colour-coded key fully described so screen reader users understand both the chemistry and the visual encoding.</div></div></div>
+    <div class="smc"><div class="ill" style="background:#080808"><svg viewBox="0 0 400 250"><rect width="400" height="250" fill="#080808"/><rect x="80" y="60" width="240" height="130" rx="8" fill="rgba(245,158,11,.05)" stroke="rgba(245,158,11,.3)" stroke-width="1.5"/><text x="200" y="148" text-anchor="middle" font-family="serif" font-size="52" fill="rgba(255,255,255,.9)" font-weight="700">H₂CO₃</text><text x="200" y="42" text-anchor="middle" font-family="sans-serif" font-size="8.5" fill="rgba(245,158,11,.8)" font-weight="700">Carbonic Acid — Chemical Formula</text><text x="200" y="215" text-anchor="middle" font-family="sans-serif" font-size="7.5" fill="rgba(255,255,255,.3)">Subscript 2 = two hydrogen atoms</text><text x="200" y="238" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#10b981" font-style="italic" opacity=".7">Screen reader: H subscript 2 C O subscript 3</text></svg><div class="itag go">Formula</div></div><div class="smb"><div class="smctx">Context: Chemistry textbook — carbonic acid formula</div><div class="ab good"><div class="al">✓ My Alt Text</div>H subscript 2 C O subscript 3</div><div class="snote">Subscripts in image-rendered formulae must be read structurally. Screen readers cannot interpret visual subscript formatting — the notation is written as full spoken text.</div></div></div>
+  </div>
+
+  <!-- MATHEMATICS -->
+  <div class="cat-hdr reveal"><div class="cat-icon">∑</div><div class="cat-t">Mathematics &amp; Equations</div><div class="cat-cnt">04 samples</div><div class="cat-line"></div></div>
+  <div class="smgrid reveal">
+    <div class="smc"><div class="ill" style="background:#050510"><svg viewBox="0 0 400 250"><rect width="400" height="250" fill="#050510"/><rect x="60" y="70" width="280" height="110" rx="6" fill="rgba(16,185,129,.04)" stroke="rgba(16,185,129,.2)" stroke-width="1"/><text x="200" y="145" text-anchor="middle" font-family="serif" font-size="40" fill="#fff" font-weight="700">ax² + bx + c = 0</text><text x="200" y="40" text-anchor="middle" font-family="sans-serif" font-size="9" fill="rgba(16,185,129,.7)" font-weight="700">Quadratic Equation</text><text x="200" y="215" text-anchor="middle" font-family="sans-serif" font-size="7.5" fill="rgba(255,255,255,.28)" font-style="italic">Reads: a x squared plus b x plus c equals zero</text></svg><div class="itag b">Maths</div></div><div class="smb"><div class="smctx">Context: Mathematics textbook — quadratic equations</div><div class="ab good"><div class="al">✓ My Alt Text</div>a x squared plus b x plus c equals zero</div><div class="snote">Equations rendered as images are written in full spoken form. Superscripts become "squared." Screen readers cannot parse visual formatting.</div></div></div>
+    <div class="smc"><div class="ill" style="background:#050510"><svg viewBox="0 0 400 250"><rect width="400" height="250" fill="#050510"/><rect x="80" y="70" width="240" height="110" rx="6" fill="rgba(245,158,11,.04)" stroke="rgba(245,158,11,.22)" stroke-width="1"/><text x="200" y="148" text-anchor="middle" font-family="serif" font-size="52" fill="#f59e0b" font-weight="700">E = mc²</text><text x="200" y="40" text-anchor="middle" font-family="sans-serif" font-size="9" fill="rgba(245,158,11,.7)" font-weight="700">Mass-Energy Equivalence</text><text x="200" y="215" text-anchor="middle" font-family="sans-serif" font-size="7.5" fill="rgba(255,255,255,.28)" font-style="italic">Reads: E equals m c squared</text></svg><div class="itag go">Physics</div></div><div class="smb"><div class="smctx">Context: Physics textbook — mass-energy equivalence</div><div class="ab good"><div class="al">✓ My Alt Text</div>E equals m c squared</div><div class="snote">Even iconic equations must be written in full spoken form. The superscript "2" becomes "squared." Concise and fully WCAG-compliant.</div></div></div>
+    <div class="smc"><div class="ill" style="background:#050510"><svg viewBox="0 0 400 250"><rect width="400" height="250" fill="#050510"/><rect x="40" y="70" width="320" height="110" rx="6" fill="rgba(110,231,183,.04)" stroke="rgba(110,231,183,.2)" stroke-width="1"/><text x="200" y="148" text-anchor="middle" font-family="serif" font-size="36" fill="#6ee7b7" font-weight="700">sin²θ + cos²θ = 1</text><text x="200" y="40" text-anchor="middle" font-family="sans-serif" font-size="9" fill="rgba(110,231,183,.7)" font-weight="700">Pythagorean Identity</text><text x="200" y="215" text-anchor="middle" font-family="sans-serif" font-size="7.5" fill="rgba(255,255,255,.28)" font-style="italic">Reads: Sine squared theta plus cosine squared theta equals 1</text></svg><div class="itag">Trigonometry</div></div><div class="smb"><div class="smctx">Context: Trigonometry — Pythagorean identity</div><div class="ab good"><div class="al">✓ My Alt Text</div>Sine squared theta plus cosine squared theta equals 1</div><div class="snote">Function names spoken in full ("sine"), superscripts are "squared," and Greek letter named explicitly ("theta").</div></div></div>
+    <div class="smc"><div class="ill" style="background:#050510"><svg viewBox="0 0 400 250"><rect width="400" height="250" fill="#050510"/><rect x="55" y="65" width="290" height="120" rx="6" fill="rgba(56,189,248,.04)" stroke="rgba(56,189,248,.2)" stroke-width="1"/><text x="200" y="148" text-anchor="middle" font-family="serif" font-size="40" fill="#38bdf8" font-weight="700">∫ x dx = x²/2 + C</text><text x="200" y="40" text-anchor="middle" font-family="sans-serif" font-size="9" fill="rgba(56,189,248,.7)" font-weight="700">Integration Rule</text><text x="200" y="215" text-anchor="middle" font-family="sans-serif" font-size="7.5" fill="rgba(255,255,255,.28)" font-style="italic">Reads: Integral of x d x equals x squared over 2 plus C</text></svg><div class="itag b">Calculus</div></div><div class="smb"><div class="smctx">Context: Calculus textbook — integration</div><div class="ab good"><div class="al">✓ My Alt Text</div>Integral of x d x equals x squared over 2 plus C</div><div class="snote">Integral symbol named "integral of," "dx" read as "d x," fractions spoken naturally, constant C included.</div></div></div>
+  </div>
+
+  <!-- UI MANUALS -->
+  <div class="cat-hdr reveal"><div class="cat-icon">💻</div><div class="cat-t">UI Documentation &amp; Technical Manuals</div><div class="cat-cnt">03 samples</div><div class="cat-line"></div></div>
+  <div class="smgrid reveal">
+    <div class="smc"><div class="ill" style="background:#05080d"><svg viewBox="0 0 400 250"><rect width="400" height="250" fill="#05080d"/><rect x="110" y="20" width="160" height="115" rx="6" fill="#0d1520" stroke="#38bdf8" stroke-width="1.5" opacity=".7"/><rect x="116" y="26" width="148" height="103" rx="3" fill="#080d14"/><text x="190" y="82" text-anchor="middle" font-family="sans-serif" font-size="7.5" fill="#38bdf8" opacity=".6">Surface Pro</text><line x1="270" y1="135" x2="285" y2="175" stroke="#475569" stroke-width="2.5" stroke-linecap="round"/><rect x="90" y="185" width="200" height="38" rx="4" fill="#0d1520" stroke="#475569" stroke-width="1.5" opacity=".7"/><text x="190" y="208" text-anchor="middle" font-family="sans-serif" font-size="7" fill="rgba(255,255,255,.35)">Flex Keyboard (detached)</text><rect x="305" y="60" width="8" height="80" rx="4" fill="#475569" stroke="#94a3b8" stroke-width="1" opacity=".8"/><text x="342" y="100" font-family="sans-serif" font-size="7.5" fill="#10b981" font-weight="700">Slim Pen</text><line x1="313" y1="100" x2="338" y2="100" stroke="#10b981" stroke-width=".8"/><text x="190" y="14" text-anchor="middle" font-family="sans-serif" font-size="8" fill="rgba(255,255,255,.45)" font-weight="700">Surface Pro — Detached Setup</text></svg><div class="itag b">Tech Manual</div></div><div class="smb"><div class="smctx">Context: Microsoft Surface Pro product manual</div><div class="ab good"><div class="al">✓ My Alt Text</div>Microsoft Surface Pro with detached Flex Keyboard and Slim Pen.</div><div class="snote">Device, keyboard, and pen all labelled — concise because surrounding text provides full specification details.</div></div></div>
+    <div class="smc"><div class="ill" style="background:#05080d"><svg viewBox="0 0 400 250"><rect width="400" height="250" fill="#05080d"/><rect x="130" y="15" width="140" height="220" rx="12" fill="#0d1520" stroke="#475569" stroke-width="1.5" opacity=".8"/><rect x="136" y="22" width="128" height="200" rx="8" fill="#080d14"/><rect x="136" y="194" width="128" height="22" fill="#1e3a5f" opacity=".9"/><rect x="148" y="199" width="24" height="12" rx="3" fill="#3b82f6" opacity=".8"/><text x="160" y="209" text-anchor="middle" font-family="sans-serif" font-size="6" fill="#fff" font-weight="700">Recent</text><rect x="180" y="199" width="24" height="12" rx="3" fill="#2563eb"/><text x="192" y="209" text-anchor="middle" font-family="sans-serif" font-size="6" fill="#fff" font-weight="700">Home</text><rect x="212" y="199" width="24" height="12" rx="3" fill="#1d4ed8" opacity=".8"/><text x="224" y="209" text-anchor="middle" font-family="sans-serif" font-size="6" fill="#fff" font-weight="700">Back</text><text x="200" y="238" text-anchor="middle" font-family="sans-serif" font-size="7" fill="#10b981" font-weight="700">Navigation Bar — Portrait</text><text x="200" y="10" text-anchor="middle" font-family="sans-serif" font-size="7.5" fill="rgba(255,255,255,.45)" font-weight="700">Galaxy Tab — Navigation Bar</text></svg><div class="itag t">UI Screenshot</div></div><div class="smb"><div class="smctx">Context: Samsung Galaxy Tab — navigation guide</div><div class="ab good"><div class="al">✓ My Alt Text</div>Navigation bar (portrait orientation): Recent apps, Home, and Back are displayed at the bottom right, from left to right respectively.</div><div class="snote">Element names, positions, and sequence all described. Orientation (portrait) specified — it affects where buttons appear on screen.</div></div></div>
+    <div class="smc"><div class="ill" style="background:#05080d"><svg viewBox="0 0 400 250"><rect width="400" height="250" fill="#05080d"/><rect x="80" y="50" width="200" height="140" rx="5" fill="#0d1520" stroke="#475569" stroke-width="1.5" opacity=".8"/><text x="180" y="125" text-anchor="middle" font-family="sans-serif" font-size="8" fill="rgba(255,255,255,.25)">Surface Pro</text><line x1="80" y1="35" x2="280" y2="35" stroke="#38bdf8" stroke-width="1.5" opacity=".7"/><text x="180" y="29" text-anchor="middle" font-family="sans-serif" font-size="7.5" fill="#10b981" font-weight="700">11.3 in (287 mm)</text><line x1="295" y1="50" x2="295" y2="190" stroke="#22c55e" stroke-width="1.5" opacity=".7"/><text x="360" y="125" text-anchor="middle" font-family="sans-serif" font-size="7.5" fill="#10b981" font-weight="700">8.2 in (209 mm)</text><text x="200" y="230" text-anchor="middle" font-family="sans-serif" font-size="7.5" fill="rgba(245,158,11,.7)" font-weight="700">Height: 0.37 in (9.3 mm)</text><text x="200" y="14" text-anchor="middle" font-family="sans-serif" font-size="8" fill="rgba(255,255,255,.45)" font-weight="700">Surface Pro — Dimensions</text></svg><div class="itag">Spec Sheet</div></div><div class="smb"><div class="smctx">Context: Microsoft Surface Pro specification diagram</div><div class="ab good"><div class="al">✓ My Alt Text</div>Microsoft Surface Pro showing dimensions: length 11.3 inches (287 mm), width 8.2 inches (209 mm), and height 0.37 inches (9.3 mm).</div><div class="snote">All three dimensions in both imperial and metric units — users receive the same precise information as sighted users reading the diagram labels.</div></div></div>
+  </div>
+
+  <!-- FINANCIAL -->
+  <div class="cat-hdr reveal"><div class="cat-icon">📊</div><div class="cat-t">Financial Charts &amp; Brochures</div><div class="cat-cnt">03 samples</div><div class="cat-line"></div></div>
+  <div class="smgrid reveal">
+    <div class="smc"><div class="ill" style="background:#080510"><svg viewBox="0 0 400 250"><rect width="400" height="250" fill="#080510"/><text x="200" y="16" text-anchor="middle" font-family="sans-serif" font-size="8" fill="rgba(255,255,255,.55)" font-weight="700">Total Assets — June 30, 2022</text><path d="M200 130 L200 65 A65 65 0 1 1 141 183 Z" fill="#dc2626" opacity=".7"/><path d="M200 130 L141 183 A65 65 0 0 1 205 65 Z" fill="#475569" opacity=".65"/><path d="M200 130 L205 65 A65 65 0 0 1 212 65 Z" fill="#3b82f6" opacity=".7"/><path d="M200 130 L212 65 A65 65 0 0 1 200 65 Z" fill="#22c55e" opacity=".7"/><circle cx="200" cy="130" r="30" fill="#080510"/><rect x="285" y="58" width="8" height="8" fill="#dc2626" rx="1"/><text x="297" y="65" font-family="sans-serif" font-size="6.5" fill="rgba(255,255,255,.5)">Capital 54.7%</text><rect x="285" y="74" width="8" height="8" fill="#475569" rx="1"/><text x="297" y="81" font-family="sans-serif" font-size="6.5" fill="rgba(255,255,255,.5)">Cash 41.6%</text><rect x="285" y="90" width="8" height="8" fill="#3b82f6" rx="1"/><text x="297" y="97" font-family="sans-serif" font-size="6.5" fill="rgba(255,255,255,.5)">A/R 2.1%</text><rect x="285" y="106" width="8" height="8" fill="#22c55e" rx="1"/><text x="297" y="113" font-family="sans-serif" font-size="6.5" fill="rgba(255,255,255,.5)">Other 1.6%</text></svg><div class="itag">Finance</div></div><div class="smb"><div class="smctx">Context: Indiana University Annual Financial Report 2022</div><div class="ab good"><div class="al">✓ My Alt Text</div>Donut chart of Total Assets as of June 30, 2022, showing Capital assets 54.7%, Cash and investments 41.6%, Accounts receivable net 2.1%, and Other assets 1.6%.</div><div class="snote">All four segments listed with exact percentages. Date included because financial data is time-specific.</div></div></div>
+    <div class="smc"><div class="ill" style="background:#080510"><svg viewBox="0 0 400 250"><rect width="400" height="250" fill="#080510"/><text x="200" y="14" text-anchor="middle" font-family="sans-serif" font-size="8" fill="rgba(255,255,255,.55)" font-weight="700">S&amp;P 500 Index Performance ($)</text><text x="148" y="65" text-anchor="end" font-family="sans-serif" font-size="7" fill="rgba(255,255,255,.45)">Top-performing decile</text><text x="148" y="120" text-anchor="end" font-family="sans-serif" font-size="7" fill="rgba(255,255,255,.45)">S&amp;P 500 Index</text><text x="148" y="175" text-anchor="end" font-family="sans-serif" font-size="7" fill="rgba(255,255,255,.45)">Bottom decile</text><rect x="150" y="50" width="200" height="22" rx="3" fill="#dc2626" opacity=".8"/><text x="358" y="65" font-family="sans-serif" font-size="8" fill="#fff" font-weight="700">$9,521</text><rect x="150" y="108" width="60" height="22" rx="3" fill="#3b82f6" opacity=".8"/><text x="218" y="123" font-family="sans-serif" font-size="8" fill="#fff" font-weight="700">$2,857</text><rect x="150" y="163" width="19" height="22" rx="3" fill="#475569" opacity=".8"/><text x="177" y="178" font-family="sans-serif" font-size="8" fill="#fff" font-weight="700">$882</text></svg><div class="itag b">Finance</div></div><div class="smb"><div class="smctx">Context: Janus Henderson investment fund brochure</div><div class="ab good"><div class="al">✓ My Alt Text</div>Horizontal bar graph showing S&amp;P 500 Index performance: top-performing decile companies equal $9,521, the S&amp;P 500 Index overall equals $2,857, and bottom-performing decile companies equal $882.</div><div class="snote">All three values and labels included. Chart orientation (horizontal) and type (bar graph) establish context. Dollar values reproduced exactly.</div></div></div>
+    <div class="smc"><div class="ill" style="background:#080810"><svg viewBox="0 0 400 250"><rect width="400" height="250" fill="#080810"/><defs><linearGradient id="phg2" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" style="stop-color:#ef4444"/><stop offset="50%" style="stop-color:#22c55e"/><stop offset="100%" style="stop-color:#3b82f6"/></linearGradient></defs><rect x="30" y="90" width="340" height="20" rx="3" fill="url(#phg2)" opacity=".75"/><text x="100" y="78" text-anchor="middle" font-family="sans-serif" font-size="7.5" fill="#ef4444" font-weight="700">Acidic (pH &lt; 7)</text><text x="200" y="78" text-anchor="middle" font-family="sans-serif" font-size="7.5" fill="#22c55e" font-weight="700">Neutral = 7</text><text x="305" y="78" text-anchor="middle" font-family="sans-serif" font-size="7.5" fill="#3b82f6" font-weight="700">Alkaline (&gt; 7)</text><text x="55" y="128" text-anchor="middle" font-family="sans-serif" font-size="6" fill="rgba(255,255,255,.45)">Stomach</text><text x="100" y="140" text-anchor="middle" font-family="sans-serif" font-size="6" fill="rgba(255,255,255,.45)">Lemon</text><text x="200" y="128" text-anchor="middle" font-family="sans-serif" font-size="6" fill="rgba(255,255,255,.45)">Milk</text><text x="285" y="140" text-anchor="middle" font-family="sans-serif" font-size="6" fill="rgba(255,255,255,.45)">Bleach</text><text x="340" y="128" text-anchor="middle" font-family="sans-serif" font-size="6" fill="rgba(255,255,255,.45)">Oven cleaner</text><text x="200" y="14" text-anchor="middle" font-family="sans-serif" font-size="8.5" fill="rgba(255,255,255,.55)" font-weight="700">pH Scale — Acidic · Neutral · Alkaline</text></svg><div class="itag">Chemistry</div></div><div class="smb"><div class="smctx">Context: Chemistry textbook — pH scale</div><div class="ab good"><div class="al">✓ My Alt Text</div>Illustration of various solutions with pH values less than 7, equal to 7, and greater than 7, including the stomach, lemon, beverage, milk, blood, bleach, ammonia, and oven cleaner.</div><div class="snote">All items across the full pH range listed — students understand the breadth of real-world examples without needing to see the image.</div></div></div>
+  </div>
+
+  <!-- LOGOS -->
+  <div class="cat-hdr reveal"><div class="cat-icon">🏢</div><div class="cat-t">Logos, Signatures &amp; Decorative Elements</div><div class="cat-cnt">03 samples</div><div class="cat-line"></div></div>
+  <div class="smgrid reveal">
+    <div class="smc"><div class="ill" style="background:#050808"><svg viewBox="0 0 400 250"><rect width="400" height="250" fill="#050808"/><rect x="148" y="85" width="22" height="22" rx="2" fill="#f25022" opacity=".8"/><rect x="173" y="85" width="22" height="22" rx="2" fill="#7fba00" opacity=".8"/><rect x="148" y="110" width="22" height="22" rx="2" fill="#00a4ef" opacity=".8"/><rect x="173" y="110" width="22" height="22" rx="2" fill="#ffb900" opacity=".8"/><text x="205" y="102" font-family="sans-serif" font-size="12" fill="rgba(255,255,255,.85)" font-weight="700">Microsoft</text><text x="205" y="118" font-family="sans-serif" font-size="12" fill="rgba(255,255,255,.55)" font-weight="300">Surface</text><text x="200" y="175" text-anchor="middle" font-family="sans-serif" font-size="7.5" fill="rgba(255,255,255,.28)" font-style="italic">Logo — never decorative, always needs alt text</text><text x="200" y="188" text-anchor="middle" font-family="sans-serif" font-size="7.5" fill="#10b981" font-weight="700">Alt: "Microsoft Surface logo"</text></svg><div class="itag">Logo</div></div><div class="smb"><div class="smctx">Context: Microsoft Surface product manual header</div><div class="ab good"><div class="al">✓ My Alt Text</div>Microsoft Surface logo.</div><div class="snote">Logos are never decorative. Brand name always included. Concise here because full product name appears in surrounding text — avoids duplication.</div></div></div>
+    <div class="smc"><div class="ill" style="background:#080510"><svg viewBox="0 0 400 250"><rect width="400" height="250" fill="#080510"/><rect x="80" y="45" width="240" height="160" rx="6" fill="rgba(56,189,248,.06)" stroke="rgba(56,189,248,.25)" stroke-width="1.5"/><text x="200" y="82" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#f59e0b" font-weight="700">Snapdragon®</text><text x="200" y="148" text-anchor="middle" font-family="sans-serif" font-size="52" fill="rgba(255,255,255,.9)" font-weight="900">X</text><text x="200" y="172" text-anchor="middle" font-family="sans-serif" font-size="12" fill="rgba(255,255,255,.45)" font-weight="600">Plus</text><text x="200" y="192" text-anchor="middle" font-family="sans-serif" font-size="7.5" fill="rgba(255,255,255,.3)">(10 Core) X1P64100</text><text x="200" y="222" text-anchor="middle" font-family="sans-serif" font-size="6.5" fill="#10b981" font-style="italic" opacity=".7">Alt: "Snapdragon® X Plus (10 Core) X1P64100 processor logo."</text></svg><div class="itag b">Logo</div></div><div class="smb"><div class="smctx">Context: Microsoft Surface Pro spec sheet</div><div class="ab good"><div class="al">✓ My Alt Text</div>Snapdragon® X Plus (10 Core) X1P64100 processor logo.</div><div class="snote">Processor logos carry technical specifications. All details reproduced precisely — users comparing device specs receive the same information as sighted users.</div></div></div>
+    <div class="smc"><div class="ill" style="background:#080508"><svg viewBox="0 0 400 250"><rect width="400" height="250" fill="#080508"/><rect x="40" y="20" width="320" height="210" rx="4" fill="rgba(255,255,255,.015)" stroke="rgba(255,255,255,.05)" stroke-width="1"/><text x="200" y="55" text-anchor="middle" font-family="sans-serif" font-size="8" fill="rgba(255,255,255,.22)">— Content above —</text><line x1="70" y1="100" x2="330" y2="100" stroke="rgba(255,255,255,.14)" stroke-width="1.5"/><text x="200" y="87" text-anchor="middle" font-family="sans-serif" font-size="7.5" fill="#10b981" opacity=".8">▼ Decorative divider — alt=""</text><text x="200" y="120" text-anchor="middle" font-family="sans-serif" font-size="8" fill="rgba(255,255,255,.22)">— Content below —</text><rect x="90" y="148" width="220" height="52" rx="4" fill="rgba(16,185,129,.05)" stroke="rgba(16,185,129,.2)" stroke-width="1.5"/><text x="200" y="168" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#10b981" font-weight="700">Correct approach: alt=""</text><text x="200" y="184" text-anchor="middle" font-family="sans-serif" font-size="7.5" fill="rgba(255,255,255,.38)">Screen readers skip it completely</text></svg><div class="itag gr">Decorative</div></div><div class="smb"><div class="smctx">Context: Brochure — visual section divider</div><div class="ab good"><div class="al">✓ My Alt Text</div><span style="font-family:'DM Mono',monospace;color:var(--accent);font-size:.82rem">alt=""</span> &nbsp;<span style="color:var(--muted);font-size:.75rem">(null — decorative element)</span></div><div class="snote">Purely decorative — receives null alt (alt="") so screen readers skip it. The attribute must be present but empty — omitting it causes screen readers to read the file name.</div></div></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="section reveal">
+  <div class="sec-tag">12 — Hire Me</div>
+  <div class="contact-wrap">
+    <div>
+      <h2 class="cbig">Ready to make<br>your content<br><em>accessible?</em></h2>
+      <p class="cdesc">Whether you need a one-time audit, an ongoing writing partner, or a full accessibility training programme — I would love to hear about your project.</p>
+
+      <div class="open-to" style="margin-bottom:1.5rem">
+        <div class="open-to-label">🎯 Open to</div>
+        <div class="open-to-roles" style="margin-top:.5rem">
+          <span class="role-tag">Full-time roles</span>
+          <span class="role-tag">Freelance projects</span>
+          <span class="role-tag">Remote worldwide</span>
+        </div>
+      </div>
+
+      <div class="hero-btns">
+      <div class="crow"><span class="clbl">Email</span><a href="mailto:lahoobansode10@gmail.com" class="cval">lahoobansode10@gmail.com</a></div>
+      <div class="crow"><span class="clbl">LinkedIn</span><a href="https://www.linkedin.com/in/lahoobansode" class="cval" target="_blank" rel="noopener">linkedin.com/in/lahoobansode</a></div>
+      <div class="crow"><span class="clbl">Phone</span><a href="tel:+919137422771" class="cval">+91 91374 22771</a></div>
+      <div class="crow"><span class="clbl">Location</span><span class="cval">Mumbai, India — Remote Worldwide</span></div>
+      <div class="crow"><span class="clbl">Available For</span><span class="cval"><span class="avail"><span class="dot"></span>Full-time roles &amp; Freelance projects</span></span></div>
+      <div class="crow" style="border-bottom:none"><span class="clbl">Response Time</span><span class="cval">Within 24 hours</span></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>&#169; 2026 Lahoo Balasaheb Bansode &#8212; Accessibility Specialist &amp; Scientific Writer</span>
+  <span style="color:var(--accent)">Making the visual web accessible for everyone.</span>
+</footer>
+
+<script>
+function go(id){
+  var el=document.getElementById(id);
+  if(!el)return;
+  window.scrollTo({top:el.getBoundingClientRect().top+window.pageYOffset-70,behavior:'smooth'});
+}
+var obs=new IntersectionObserver(function(e){
+  e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('on');obs.unobserve(x.target);}});
+},{threshold:0.06});
+document.querySelectorAll('.reveal').forEach(function(el){obs.observe(el);});
+</script>
+</body>
+</html>
